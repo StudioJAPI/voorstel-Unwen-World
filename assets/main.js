@@ -63,24 +63,24 @@ weken.forEach(b => b.onclick = () => week(b)); week(weken[0]);
 /* Videoseries */
 const P = 'assets/img/';
 const series = [
-  {n: 'Wat ontbreekt er nog?', b: '#8E4945', t: '#F8E6CF', img: 'woo-verf.webp',
+  {n: 'Eén vraag', g: 'Vast format', b: '#8E4945', t: '#F8E6CF', img: 'woo-verf.webp',
    s: [['Moeder stelt de vraag', 'Wat ontbreekt er nog aan de wereld?'], ['Kind denkt heel lang na', '"Een glijbaan. Naar school."'], ['Moeder houdt zich groot', '"En wie gaat dat betalen?" "Jij."']],
-   c: 'Een moeder en haar kind, aan de keukentafel.', w: 'Eén vraag, geen script. De antwoorden zijn van het kind, de reactie is van mama.', y: 'Moeders sturen dit door naar andere moeders. En elk antwoord is stof voor een nieuwe strip.'},
-  {n: 'Zelf aangekleed', b: '#83C3B8', t: '#191814', img: 'shirt-voor.webp',
+   w: 'Moeder en kind stellen elkaar elke aflevering één vraag. "Wat wilde jij vroeger aan, maar mocht niet van oma?" "Wat mag ik helemaal zelf kiezen?"', p: 'Keukentafel, achterbank, bedrand.', y: 'De antwoorden zijn echt en grappig. Moeders sturen ze door naar andere moeders.'},
+  {n: 'Zelf aangekleed', g: 'Vast format', b: '#83C3B8', t: '#191814', img: 'shirt-voor.webp',
    s: [['Moeder voor een dichte deur', 'Vandaag kleedt hij zich zelf aan.'], ['De deur gaat open', 'Regenlaarzen. Tutu. Zwembril.'], ['Moeder slikt haar commentaar in', 'Staat je goed, schat.']],
-   c: 'Een kind met een eigen smaak en een moeder die niks mag zeggen.', w: 'Het kind kiest de hele outfit. Alleen het shirt staat vast.', y: 'Elke moeder kent dit moment. Het is grappig en zegt precies waar je merk voor staat.'},
-  {n: 'Stap erdoor', b: '#191814', t: '#F8E6CF', img: 'portaal.webp',
-   s: [['Kind sleept het kader mee', 'Mam, hou eens vast.'], ['Eén stap erdoor', 'Aan de andere kant is alles anders.'], ['Moeder kijkt om de rand', '"Mag ik ook?"']],
-   c: 'Een kind dat voorgaat en een moeder die volgt.', w: 'Het kind stapt door The Moving Frame en staat ineens op een andere plek, met het shirt aan.', y: 'De overgang houdt mensen vast tot het einde. Dit is ook de launchvideo.'},
-  {n: 'Mama begint een merk', b: '#F8E6CF', t: '#191814', img: 'shirt-achter.webp',
+   w: 'Het kind kiest de hele outfit en gaat zo de deur uit. Moeder mag niks zeggen. Alleen het shirt staat vast.', p: 'Slaapkamer, speeltuin, op de fiets, in een regenplas.', y: 'Je ziet het shirt in het echte leven, op het moment dat een kind helemaal zichzelf is.'},
+  {n: 'Mama begint een merk', g: 'Vast format', b: '#F8E6CF', t: '#191814', img: 'shirt-achter.webp',
    s: [['Busra, recht in de camera', 'Ik kom uit de engineering.'], ['Bij een kledingrek', 'En vond niks leuks voor mijn kind.'], ['De doos met samples gaat open', 'Dus maak ik het zelf.']],
-   c: 'Jij, met de eerste moeders en kinderen die het shirt passen.', w: 'Hoe het merk ontstaat: samples, twijfels, foutjes en trots.', y: 'Mensen kopen eerder van een nieuw merk als ze weten wie erachter zit. En jij bent zelf de doelgroep.'},
-  {n: 'Voorlezen met Woo', b: '#F8E6CF', t: '#191814', vol: 1, imgs: ['vak-1.jpg', 'vak-2.jpg', ''],
+   w: 'Jouw verhaal in afleveringen: waarom je dit doet, de eerste sample, de twijfels en de eerste bestelling.', p: 'Bij jou thuis, tussen de dozen.', y: 'Mensen kopen eerder van een nieuw merk als ze weten wie erachter zit. En jij bent zelf de doelgroep.'},
+  {n: 'Stap erdoor', g: 'Special bij de launch', b: '#191814', t: '#F8E6CF', img: 'portaal.webp',
+   s: [['Kind sleept het kader mee', 'Mam, hou eens vast.'], ['Eén stap erdoor', 'Aan de andere kant is alles anders.'], ['Moeder kijkt om de rand', '"Mag ik ook?"']],
+   w: 'Een kind stapt door The Moving Frame en staat ineens op een andere plek, met het shirt aan.', p: 'Van een gewone stoep naar het bos, het strand of de skatebaan.', y: 'De overgang houdt mensen vast tot het einde. Dit is de launchvideo.'},
+  {n: 'Voorlezen met Woo', g: 'Special', b: '#F8E6CF', t: '#191814', vol: 1, imgs: ['vak-1.jpg', 'vak-2.jpg', ''],
    s: [['Moeder leest de strip voor', 'Iedereen zingt dezelfde noot.'], ['Kind wijst Woo aan', '"Behalve hij!"'], ['Het laatste vakje is leeg', 'En toen? Het kind mag het zeggen.']],
-   c: 'Een moeder en kind samen op de bank.', w: 'Een Woo Comic zonder einde. Het kind verzint en tekent hoe het afloopt.', y: 'Je leert Woo kennen door de ogen van een kind, zonder dat iemand het merk hoeft uit te leggen.'}
+   w: 'Een Woo Comic zonder einde. Het kind verzint en tekent hoe het afloopt.', p: 'Samen op de bank.', y: 'Je leert Woo kennen door de ogen van een kind, zonder dat iemand het merk hoeft uit te leggen.'}
 ];
 let nu = 0, shot = 0;
-$('lijst').innerHTML = series.map((s, i) => `<button role="tab" id="serie-${i}" aria-controls="uitleg">${s.n}</button>`).join('');
+$('lijst').innerHTML = series.map((s, i) => `<button role="tab" id="serie-${i}" aria-controls="uitleg"><small>${s.g}</small>${s.n}</button>`).join('');
 const tabs = all('button', $('lijst'));
 const toonShot = () => {
   const s = series[nu], f = s.imgs ? s.imgs[shot] : s.img, im = $('beeld');
@@ -92,7 +92,7 @@ const toonShot = () => {
 const toonSerie = i => {
   nu = i; shot = 0; const s = series[i];
   tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; });
-  $('uitleg').innerHTML = `<h3>${s.n}</h3><dl><dt>Wie er meespelen</dt><dd>${s.c}</dd><dt>Wat je ziet</dt><dd>${s.w}</dd><dt>Waarom het werkt</dt><dd>${s.y}</dd></dl>`;
+  $('uitleg').innerHTML = `<h3>${s.n}</h3><dl><dt>Wat je ziet</dt><dd>${s.w}</dd><dt>Waar we filmen</dt><dd>${s.p}</dd><dt>Waarom het werkt</dt><dd>${s.y}</dd></dl>`;
   toonShot();
 };
 tabs.forEach((t, i) => {
@@ -108,7 +108,7 @@ const fase = [['Voorverkoop', 'Rustig opstarten, een klein bedrag per dag'], ['L
 const pakket = [['De kier'], ['De doorgang'], ['De wereld']];
 /* Per onderdeel: naam, bedrag per 4 weken per pakket (de bon toont x 3), uitleg (één tekst of één per pakket) */
 const regels = [
-  ['Strategie en contentplan', [50, 50, 50], 'Een kick-off met jou, de keuze van de videoseries en een contentkalender voor alle twaalf weken. Jij geeft akkoord voordat we beginnen.'],
+  ['Strategie en contentplan', [50, 50, 50], 'Een kick-off met jou, de invulling van de videoformats en een contentkalender voor alle twaalf weken. Jij geeft akkoord voordat we beginnen.'],
   ['Voorbereiding', [75, 75, 75], 'Een draaiboek per video, moeders en kinderen zoeken en inplannen, de toestemmingen en een draagbaar checkerkader van ongeveer een meter.'],
   ['Filmen', [300, 450, 600], ['Twee', 'Drie', 'Vier'].map(k => `${k} keer een halve dag met z\u2019n tweeën op locatie, met maximaal 3 moeders en hun kind. De opnames zijn verspreid over de looptijd.`)],
   ['Montage', [300, 450, 600], [4, 6, 8].map(n => `${n * 3} verticale video\u2019s van maximaal 60 seconden, ${n} per 4 weken. Met ondertiteling, geluid en kleurcorrectie.`)],
