@@ -110,9 +110,9 @@ const pakket = [['De kier'], ['De doorgang'], ['De wereld']];
 const regels = [
   ['Strategie en contentplan', [375, 375, 450], 'Een kick-off met jou, de keuze van de videoseries en een contentkalender voor twaalf weken. Jij geeft akkoord voordat we beginnen.'],
   ['Voorbereiding', [225, 375, 375], 'Een draaiboek per video, het vinden en inplannen van de gezinnen, de toestemmingen en een draagbaar checkerkader van ongeveer een meter.'],
-  ['Filmen', [600, 750, 1200], ['Een halve dag met z\u2019n tweeën op locatie, met 2 moeders en hun kind.', 'Een hele dag met z\u2019n tweeën op locatie, met 3 moeders en hun kind.', 'Twee halve dagen met z\u2019n tweeën op locatie, voor en na de launch, met in totaal 4 moeders en hun kind.']],
+  ['Filmen', [600, 750, 1200], ['Wij filmen een halve dag met z\u2019n tweeën op locatie, met 2 moeders en hun kind.', 'Wij filmen een hele dag met z\u2019n tweeën op locatie, met 3 moeders en hun kind.', 'Wij filmen twee halve dagen met z\u2019n tweeën op locatie, voor en na de launch, met in totaal 4 moeders en hun kind.']],
   ['Montage', [675, 900, 1125], [6, 8, 10].map(n => `${n} verticale video\u2019s van maximaal 60 seconden, met ondertiteling, geluid en kleurcorrectie. Klaar voor Instagram en TikTok.`)],
-  ['Fotografie', [300, 450, 525], [10, 25, 30].map(n => `${n} bewerkte foto\u2019s van kinderen in het shirt, gemaakt tijdens de opnames. In hoge kwaliteit, voor je webshop en je socials.`)],
+  ['Fotografie', [300, 450, 525], [10, 25, 30].map(n => `${n} bewerkte foto\u2019s van kinderen in het shirt, door ons gemaakt tijdens de opnames. In hoge kwaliteit, voor je webshop en je socials.`)],
   ['Strips en visuals', [150, 300, 375], [4, 8, 10].map(n => `${n} posts met Woo, gemaakt met jouw eigen tekeningen. Denk aan strips zonder einde en aankondigingen.`)],
   ['Plaatsen en bijschriften', [300, 375, 450], 'Je accounts op Instagram en TikTok ingericht, bijschriften geschreven en alles ingepland en geplaatst.'],
   ['Meta-advertenties beheren', [300, 300, 300], 'Je advertentieaccount ingericht, de advertenties gemaakt van je beste video\u2019s en tussentijds bijgestuurd.'],
