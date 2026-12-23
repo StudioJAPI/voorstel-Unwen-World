@@ -70,7 +70,7 @@ const series = [
    s: [['Moeder voor een dichte deur', 'Vandaag kleedt hij zich zelf aan.'], ['De deur gaat open', 'Regenlaarzen. Tutu. Zwembril.'], ['Moeder slikt haar commentaar in', 'Staat je goed, schat.']],
    w: 'Het kind kiest de hele outfit en gaat zo de deur uit. Moeder mag niks zeggen. Alleen het shirt staat vast.', p: 'Slaapkamer, speeltuin, op de fiets, in een regenplas.', y: 'Je ziet het shirt in het echte leven, op het moment dat een kind helemaal zichzelf is.'},
   {n: 'Mama begint een merk', g: 'Vast format', b: '#F8E6CF', t: '#191814', img: 'shirt-achter.webp',
-   s: [['Busra, recht in de camera', 'Ik kom uit de engineering.'], ['Bij een kledingrek', 'En vond niks leuks voor mijn kind.'], ['De doos met samples gaat open', 'Dus maak ik het zelf.']],
+   s: [['Busra zoekt door een kledingrek', 'Beertjes. Beige. Nog meer beertjes.'], ['Ze kijkt recht in de camera', 'Ken jij een kind dat zo is?'], ['De doos met samples gaat open', 'Ik ook niet. Dus maak ik het zelf.']],
    w: 'Jouw verhaal in afleveringen: waarom je dit doet, de eerste sample, de twijfels en de eerste bestelling.', p: 'Bij jou thuis, tussen de dozen.', y: 'Mensen kopen eerder van een nieuw merk als ze weten wie erachter zit. En jij bent zelf de doelgroep.',
    alt: {n: 'Een kind legt het uit', b: '#F8E6CF', t: '#191814', img: 'shirt-voor.webp',
     s: [['Handen maken een doos open', '"Dit is dus een merk."'], ['Stof, labels en tekeningen op tafel', '"Het is nog niet af. Dat hoort."'], ['Het shirt wordt opgevouwen', '"En nu mag jij."']],
