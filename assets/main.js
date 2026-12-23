@@ -110,12 +110,12 @@ const pakket = [['De kier'], ['De doorgang'], ['De wereld']];
 const regels = [
   ['Strategie en contentplan', [50, 50, 50], 'Een kick-off met jou, de keuze van de videoseries en een contentkalender voor alle twaalf weken. Jij geeft akkoord voordat we beginnen.'],
   ['Voorbereiding', [75, 75, 75], 'Een draaiboek per video, moeders en kinderen zoeken en inplannen, de toestemmingen en een draagbaar checkerkader van ongeveer een meter.'],
-  ['Filmen', [300, 450, 600], [['Twee', 3], ['Drie', 4], ['Vier', 5]].map(([k, g]) => `${k} keer een halve dag met z\u2019n tweeën op locatie, met in totaal ${g} moeders en hun kind. De opnames zijn verspreid over de looptijd.`)],
+  ['Filmen', [300, 450, 600], ['Twee', 'Drie', 'Vier'].map(k => `${k} keer een halve dag met z\u2019n tweeën op locatie, met maximaal 3 moeders en hun kind. De opnames zijn verspreid over de looptijd.`)],
   ['Montage', [300, 450, 600], [4, 6, 8].map(n => `${n * 3} verticale video\u2019s van maximaal 60 seconden, ${n} per 4 weken. Met ondertiteling, geluid en kleurcorrectie.`)],
   ['Fotoposts', [50, 50, 50], [[1, 12], [2, 24], [2, 30]].map(([p, n]) => `${p * 3} fotoposts, ${p} per 4 weken. Met samen ${n} bewerkte foto\u2019s van kinderen in het shirt, door ons gemaakt tijdens de opnames.`)],
   ['Woo-posts', [75, 100, 125], [4, 6, 8].map(n => `${n * 3} ontworpen posts met jouw eigen tekeningen, ${n} per 4 weken. Bijvoorbeeld een strip om doorheen te vegen, of een aankondiging van de voorverkoop.`)],
   ['Plaatsen en bijschriften', [75, 75, 75], 'Je accounts ingericht, bijschriften geschreven en alles ingepland en geplaatst. Video\u2019s op Instagram en TikTok, Woo-posts en foto\u2019s op Instagram.'],
-  ['Meta-advertenties beheren', [50, 50, 50], 'Je advertentieaccount ingericht, de advertenties gemaakt van je beste video\u2019s en tussentijds bijgestuurd.'],
+  ['Meta-advertenties beheren', [50, 50, 50], 'Je advertentieaccount ingericht en advertenties gemaakt van de video\u2019s uit je pakket. We zetten de best lopende video\u2019s in en sturen tussentijds bij.'],
   ['Evaluatie', [25, 25, 25], 'Aan het eind de resultaten op een rij, met advies voor drop twee.']
 ];
 const aantal = [[4, 4, 1], [6, 6, 2], [8, 8, 2]];
