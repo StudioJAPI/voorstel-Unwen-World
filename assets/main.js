@@ -106,14 +106,14 @@ toonSerie(0);
 const budget = [0, 300, 600, 900], verdeling = [.2, .5, .3];
 const fase = [['Voorverkoop', 'Rustig opstarten, een klein bedrag per dag'], ['Launch', 'Naar het shirt, met de beste video\u2019s'], ['Vervolg', 'Terughalen wie al eens keek']];
 const pakket = [['De kier'], ['De doorgang'], ['De wereld']];
-/* Per onderdeel: naam, bedrag per 4 weken per pakket, uitleg (één tekst of één per pakket) */
+/* Per onderdeel: naam, bedrag per 4 weken per pakket (de bon toont x 3), uitleg (één tekst of één per pakket) */
 const regels = [
   ['Strategie en contentplan', [75, 75, 75], 'Een kick-off met jou, de keuze van de videoseries en een contentkalender voor alle twaalf weken. Jij geeft akkoord voordat we beginnen.'],
   ['Voorbereiding', [75, 100, 100], 'Een draaiboek per video, moeders en kinderen zoeken en inplannen, de toestemmingen en een draagbaar checkerkader van ongeveer een meter.'],
   ['Filmen', [300, 450, 600], [['Twee', 3], ['Drie', 4], ['Vier', 5]].map(([k, g]) => `${k} keer een halve dag met z\u2019n tweeën op locatie, met in totaal ${g} moeders en hun kind. De opnames zijn verspreid over de looptijd.`)],
-  ['Montage', [300, 450, 600], [4, 6, 8].map(n => `Elke 4 weken ${n} verticale video\u2019s van maximaal 60 seconden, met ondertiteling, geluid en kleurcorrectie.`)],
-  ['Fotoposts', [50, 50, 75], [['1 fotopost', 'met 4'], ['2 fotoposts', 'met samen 8'], ['2 fotoposts', 'met samen 10']].map(([p, n]) => `Elke 4 weken ${p} ${n} bewerkte foto\u2019s van kinderen in het shirt, door ons gemaakt tijdens de opnames.`)],
-  ['Woo-posts', [50, 50, 50], [2, 3, 4].map(n => `Elke 4 weken ${n} ontworpen posts met jouw eigen tekeningen. Bijvoorbeeld een strip om doorheen te vegen, of een aankondiging van de voorverkoop.`)],
+  ['Montage', [300, 450, 600], [4, 6, 8].map(n => `${n * 3} verticale video\u2019s van maximaal 60 seconden, ${n} per 4 weken. Met ondertiteling, geluid en kleurcorrectie.`)],
+  ['Fotoposts', [50, 50, 75], [[1, 12], [2, 24], [2, 30]].map(([p, n]) => `${p * 3} fotoposts, ${p} per 4 weken. Met samen ${n} bewerkte foto\u2019s van kinderen in het shirt, door ons gemaakt tijdens de opnames.`)],
+  ['Woo-posts', [50, 50, 50], [2, 3, 4].map(n => `${n * 3} ontworpen posts met jouw eigen tekeningen, ${n} per 4 weken. Bijvoorbeeld een strip om doorheen te vegen, of een aankondiging van de voorverkoop.`)],
   ['Plaatsen en bijschriften', [75, 75, 75], 'Je accounts ingericht, bijschriften geschreven en alles ingepland en geplaatst. Video\u2019s op Instagram en TikTok, Woo-posts en foto\u2019s op Instagram.'],
   ['Meta-advertenties beheren', [50, 50, 50], 'Je advertentieaccount ingericht, de advertenties gemaakt van je beste video\u2019s en tussentijds bijgestuurd.'],
   ['Evaluatie', [25, 25, 25], 'Aan het eind de resultaten op een rij, met advies voor drop twee.']
@@ -136,11 +136,11 @@ function toon() {
   const [v, z, f] = aantal[pk], prijs = pakket[pk][1], per4 = pakket[pk][2];
   $('blokken').innerHTML = blokken.map(([w, n]) => `<div><span>${w}</span><h4>${n}</h4><ul><li><b>${v}</b> video\u2019s</li><li><b>${z}</b> Woo-posts</li><li><b>${f}</b> fotopost${f > 1 ? 's' : ''}</li></ul><p>€${nl(per4)}</p></div>`).join('');
   $('samen').textContent = `In twaalf weken: ${(v + z + f) * 3} posts op Instagram (${v * 3} video\u2019s, ${z * 3} Woo-posts en ${f * 3} fotoposts) en ${v * 3} video\u2019s op TikTok.`;
-  $('regels').innerHTML = regels.map(([n, e, x]) => `<li class="regel"><b>${n}</b><span>${Array.isArray(x) ? x[pk] : x}</span><b class="bedrag">€${nl(e[pk])}</b></li>`).join('');
-  $('subnaam').textContent = pakket[pk][0] + ', per 4 weken';
+  $('regels').innerHTML = regels.map(([n, e, x]) => `<li class="regel"><b>${n}</b><span>${Array.isArray(x) ? x[pk] : x}</span><b class="bedrag">€${nl(e[pk] * 3)}</b></li>`).join('');
+  $('subnaam').textContent = pakket[pk][0] + ', 3 maanden';
   const btw = n => (n * 1.21).toLocaleString('nl-NL', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-  $('subbtw').innerHTML = `<b>3 x €${nl(per4)} = €${nl(prijs)} voor 3 maanden.</b> Met 21% btw is dat €${btw(per4)} per 4 weken, €${btw(prijs)} in totaal.`;
-  $('subbedrag').textContent = '€' + nl(per4);
+  $('subbtw').innerHTML = `<b>Dat is €${nl(per4)} per 4 weken.</b> Met 21% btw is het €${btw(prijs)} in totaal, €${btw(per4)} per 4 weken.`;
+  $('subbedrag').textContent = '€' + nl(prijs);
   $('adbedrag').textContent = '€' + t;
   $('totaal').textContent = '€' + nl(tot);
   $('oordeel').textContent = (t ? `Inclusief €${t} advertentiebudget. ` : '') + 'Exclusief btw.';
