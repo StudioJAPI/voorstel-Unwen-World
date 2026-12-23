@@ -108,17 +108,17 @@ const fase = [['Voorverkoop', 'Rustig opstarten, een klein bedrag per dag'], ['L
 const pakket = [['De kier'], ['De doorgang'], ['De wereld']];
 /* Per onderdeel: naam, bedrag per 4 weken per pakket (de bon toont x 3), uitleg (één tekst of één per pakket) */
 const regels = [
-  ['Strategie en contentplan', [75, 75, 75], 'Een kick-off met jou, de keuze van de videoseries en een contentkalender voor alle twaalf weken. Jij geeft akkoord voordat we beginnen.'],
-  ['Voorbereiding', [75, 100, 100], 'Een draaiboek per video, moeders en kinderen zoeken en inplannen, de toestemmingen en een draagbaar checkerkader van ongeveer een meter.'],
+  ['Strategie en contentplan', [50, 50, 50], 'Een kick-off met jou, de keuze van de videoseries en een contentkalender voor alle twaalf weken. Jij geeft akkoord voordat we beginnen.'],
+  ['Voorbereiding', [75, 75, 75], 'Een draaiboek per video, moeders en kinderen zoeken en inplannen, de toestemmingen en een draagbaar checkerkader van ongeveer een meter.'],
   ['Filmen', [300, 450, 600], [['Twee', 3], ['Drie', 4], ['Vier', 5]].map(([k, g]) => `${k} keer een halve dag met z\u2019n tweeën op locatie, met in totaal ${g} moeders en hun kind. De opnames zijn verspreid over de looptijd.`)],
   ['Montage', [300, 450, 600], [4, 6, 8].map(n => `${n * 3} verticale video\u2019s van maximaal 60 seconden, ${n} per 4 weken. Met ondertiteling, geluid en kleurcorrectie.`)],
-  ['Fotoposts', [50, 50, 75], [[1, 12], [2, 24], [2, 30]].map(([p, n]) => `${p * 3} fotoposts, ${p} per 4 weken. Met samen ${n} bewerkte foto\u2019s van kinderen in het shirt, door ons gemaakt tijdens de opnames.`)],
-  ['Woo-posts', [50, 50, 50], [2, 3, 4].map(n => `${n * 3} ontworpen posts met jouw eigen tekeningen, ${n} per 4 weken. Bijvoorbeeld een strip om doorheen te vegen, of een aankondiging van de voorverkoop.`)],
+  ['Fotoposts', [50, 50, 50], [[1, 12], [2, 24], [2, 30]].map(([p, n]) => `${p * 3} fotoposts, ${p} per 4 weken. Met samen ${n} bewerkte foto\u2019s van kinderen in het shirt, door ons gemaakt tijdens de opnames.`)],
+  ['Woo-posts', [75, 100, 125], [4, 6, 8].map(n => `${n * 3} ontworpen posts met jouw eigen tekeningen, ${n} per 4 weken. Bijvoorbeeld een strip om doorheen te vegen, of een aankondiging van de voorverkoop.`)],
   ['Plaatsen en bijschriften', [75, 75, 75], 'Je accounts ingericht, bijschriften geschreven en alles ingepland en geplaatst. Video\u2019s op Instagram en TikTok, Woo-posts en foto\u2019s op Instagram.'],
   ['Meta-advertenties beheren', [50, 50, 50], 'Je advertentieaccount ingericht, de advertenties gemaakt van je beste video\u2019s en tussentijds bijgestuurd.'],
   ['Evaluatie', [25, 25, 25], 'Aan het eind de resultaten op een rij, met advies voor drop twee.']
 ];
-const aantal = [[4, 2, 1], [6, 3, 2], [8, 4, 2]];
+const aantal = [[4, 4, 1], [6, 6, 2], [8, 8, 2]];
 const blokken = [['Week 1 t/m 4', 'Aanloop'], ['Week 5 t/m 8', 'Launch'], ['Week 9 t/m 12', 'Doorbouwen']];
 pakket.forEach((p, i) => { p[2] = regels.reduce((t, r) => t + r[1][i], 0); p[1] = p[2] * 3; });
 let ad = 0, pk = 1;
