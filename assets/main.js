@@ -108,20 +108,20 @@ const fase = [['Voorverkoop', 'Rustig opstarten, een klein bedrag per dag'], ['L
 const pakket = [['De kier'], ['De doorgang'], ['De wereld']];
 /* Per onderdeel: naam, bedrag per 4 weken per pakket, uitleg (één tekst of één per pakket) */
 const regels = [
-  ['Strategie en contentplan', [75, 100, 125], 'Een kick-off met jou, de keuze van de videoseries en een contentkalender voor alle twaalf weken. Jij geeft akkoord voordat we beginnen.'],
-  ['Voorbereiding', [100, 150, 175], 'Een draaiboek per video, moeders en kinderen zoeken en inplannen, de toestemmingen en een draagbaar checkerkader van ongeveer een meter.'],
-  ['Filmen', [350, 525, 700], [['Twee', 3], ['Drie', 4], ['Vier', 5]].map(([k, g]) => `${k} keer een halve dag met z\u2019n tweeën op locatie, met in totaal ${g} moeders en hun kind. De opnames zijn verspreid over de looptijd.`)],
-  ['Montage', [400, 600, 775], [4, 6, 8].map(n => `Elke 4 weken ${n} verticale video\u2019s van maximaal 60 seconden, met ondertiteling, geluid en kleurcorrectie.`)],
-  ['Fotografie', [100, 150, 175], [4, 8, 10].map(n => `Elke 4 weken ${n} bewerkte foto\u2019s van kinderen in het shirt, door ons gemaakt tijdens de opnames. Ook voor je webshop.`)],
-  ['Strips en visuals', [75, 100, 125], [2, 3, 4].map(n => `Elke 4 weken ${n} posts met Woo, gemaakt met jouw eigen tekeningen.`)],
-  ['Plaatsen en bijschriften', [100, 125, 150], 'Je accounts op Instagram en TikTok ingericht, bijschriften geschreven en alles ingepland en geplaatst.'],
-  ['Meta-advertenties beheren', [100, 100, 100], 'Je advertentieaccount ingericht, de advertenties gemaakt van je beste video\u2019s en tussentijds bijgestuurd.'],
-  ['Evaluatie', [25, 50, 75], ['Aan het eind de resultaten op een rij, met advies voor drop twee.', 'Halverwege en aan het eind de resultaten op een rij, met advies voor drop twee.', 'Na elk blok de resultaten op een rij, en aan het eind advies voor drop twee.']]
+  ['Strategie en contentplan', [75, 75, 75], 'Een kick-off met jou, de keuze van de videoseries en een contentkalender voor alle twaalf weken. Jij geeft akkoord voordat we beginnen.'],
+  ['Voorbereiding', [75, 100, 100], 'Een draaiboek per video, moeders en kinderen zoeken en inplannen, de toestemmingen en een draagbaar checkerkader van ongeveer een meter.'],
+  ['Filmen', [300, 450, 600], [['Twee', 3], ['Drie', 4], ['Vier', 5]].map(([k, g]) => `${k} keer een halve dag met z\u2019n tweeën op locatie, met in totaal ${g} moeders en hun kind. De opnames zijn verspreid over de looptijd.`)],
+  ['Montage', [300, 450, 600], [4, 6, 8].map(n => `Elke 4 weken ${n} verticale video\u2019s van maximaal 60 seconden, met ondertiteling, geluid en kleurcorrectie.`)],
+  ['Fotografie', [50, 50, 75], [4, 8, 10].map(n => `Elke 4 weken ${n} bewerkte foto\u2019s van kinderen in het shirt, door ons gemaakt tijdens de opnames. Voor Instagram en je webshop.`)],
+  ['Woo-posts', [50, 50, 50], [2, 3, 4].map(n => `Elke 4 weken ${n} ontworpen posts met jouw eigen tekeningen. Bijvoorbeeld een strip om doorheen te vegen, of een aankondiging van de voorverkoop.`)],
+  ['Plaatsen en bijschriften', [75, 75, 75], 'Je accounts ingericht, bijschriften geschreven en alles ingepland en geplaatst. Video\u2019s op Instagram en TikTok, Woo-posts en foto\u2019s op Instagram.'],
+  ['Meta-advertenties beheren', [50, 50, 50], 'Je advertentieaccount ingericht, de advertenties gemaakt van je beste video\u2019s en tussentijds bijgestuurd.'],
+  ['Evaluatie', [25, 25, 25], 'Aan het eind de resultaten op een rij, met advies voor drop twee.']
 ];
 const aantal = [[4, 2, 4], [6, 3, 8], [8, 4, 10]];
 const blokken = [['Week 1 t/m 4', 'Aanloop'], ['Week 5 t/m 8', 'Launch'], ['Week 9 t/m 12', 'Doorbouwen']];
 pakket.forEach((p, i) => { p[2] = regels.reduce((t, r) => t + r[1][i], 0); p[1] = p[2] * 3; });
-let ad = 0, pk = 0;
+let ad = 0, pk = 1;
 const knoppen = (id, namen, kies) => { $(id).innerHTML = namen.map(n => `<button type="button">${n}</button>`).join(''); all('button', $(id)).forEach((b, i) => b.onclick = () => { kies(i); toon(); }); };
 const druk = (id, i) => all('button', $(id)).forEach((b, k) => b.setAttribute('aria-pressed', i === k));
 const rond = (n, s) => nl(Math.round(n / s) * s);
@@ -134,8 +134,8 @@ function toon() {
   if (t) { $('vert').textContent = `${rond(t / 14 * 1000, 1000)} tot ${rond(t / 8 * 1000, 1000)}`; $('klik').textContent = `${rond(t / .7, 10)} tot ${rond(t / .45, 10)}`; }
   const tot = pakket[pk][1] + t;
   const [v, z, f] = aantal[pk], prijs = pakket[pk][1], per4 = pakket[pk][2];
-  $('blokken').innerHTML = blokken.map(([w, n]) => `<div><span>${w}</span><h4>${n}</h4><ul><li><b>${v}</b> video\u2019s</li><li><b>${z}</b> strips of visuals</li><li><b>${f}</b> foto\u2019s</li></ul><p>€${nl(per4)}</p></div>`).join('');
-  $('samen').textContent = `Na twaalf weken heb je ${v * 3} video\u2019s, ${z * 3} strips en visuals en ${f * 3} foto\u2019s.`;
+  $('blokken').innerHTML = blokken.map(([w, n]) => `<div><span>${w}</span><h4>${n}</h4><ul><li><b>${v}</b> video\u2019s</li><li><b>${z}</b> Woo-posts</li><li><b>${f}</b> foto\u2019s</li></ul><p>€${nl(per4)}</p></div>`).join('');
+  $('samen').textContent = `Na twaalf weken heb je ${v * 3} video\u2019s, ${z * 3} Woo-posts en ${f * 3} foto\u2019s.`;
   $('regels').innerHTML = regels.map(([n, e, x]) => `<li class="regel"><b>${n}</b><span>${Array.isArray(x) ? x[pk] : x}</span><b class="bedrag">€${nl(e[pk])}</b></li>`).join('');
   $('subnaam').textContent = pakket[pk][0] + ', per 4 weken';
   const btw = n => (n * 1.21).toLocaleString('nl-NL', {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -143,7 +143,7 @@ function toon() {
   $('subbedrag').textContent = '€' + nl(per4);
   $('adbedrag').textContent = '€' + t;
   $('totaal').textContent = '€' + nl(tot);
-  $('oordeel').textContent = (tot <= 4000 ? 'Past binnen je budget van €4.000.' : `€${nl(tot - 4000)} boven je budget van €4.000.`) + ' Exclusief btw.';
+  $('oordeel').textContent = (t ? `Inclusief €${t} advertentiebudget. ` : '') + 'Exclusief btw.';
 }
 const namen = budget.map(b => b ? '€' + b : 'Geen');
 knoppen('kies', namen, i => ad = i); knoppen('somAds', namen, i => ad = i); knoppen('somPakket', pakket.map(p => p[0]), i => pk = i);
