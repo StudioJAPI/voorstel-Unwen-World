@@ -43,8 +43,15 @@ const kleuren = all('.kleur', $('verf'));
 kleuren.forEach(b => b.onclick = () => { kleur = b.dataset.k; kleuren.forEach(x => x.setAttribute('aria-pressed', x === b)); });
 $('wis').onclick = () => { lijnen = []; teken(); };
 
-/* Teaser: Instagram vult van rechtsonder naar linksboven */
-$('tegels').innerHTML = Array.from({length: 9}, (_, i) => `<div class="tegel"><i style="background-position:${i % 3 * 50}% ${Math.floor(i / 3) * 50}%"></i></div>`).join('');
+/* Aanloop: de pagina vult van rechtsonder naar linksboven, zoals Instagram dat doet */
+const posts = [
+  ['#8E4945', '#F8E6CF', 'Wat ontbreekt er nog?'], ['#83C3B8', '#191814', 'Zelf aange\u00ADkleed'],
+  ['#83C3B8', '', '', 'vak-1.jpg', 'cover'], ['#191814', '#F8E6CF', 'Mama begint een merk'],
+  ['#F8E6CF', '', '', 'shirt-achter.webp'], ['#F8E6CF', '#8E4945', 'Voor\u00ADlezen met Woo'],
+  ['#8E4945', '', '', 'shirt-voor.webp'], ['#83C3B8', '#191814', 'Voor\u00ADverkoop open'],
+  ['#191814', '', '', 'portaal.webp']
+];
+$('tegels').innerHTML = posts.map(([b, t, x, img, fit]) => `<div class="tegel"><i style="background-color:${b};color:${t}">${img ? `<img class="${fit || ''}" src="assets/img/${img}" alt="">` : x}</i></div>`).reverse().join('');
 const tegels = all('.tegel'), weken = all('button', $('weken'));
 const week = b => {
   weken.forEach(x => x.setAttribute('aria-expanded', x === b));
@@ -57,20 +64,20 @@ weken.forEach(b => b.onclick = () => week(b)); week(weken[0]);
 const P = 'assets/img/';
 const series = [
   {n: 'Wat ontbreekt er nog?', b: '#8E4945', t: '#F8E6CF', img: 'woo-verf.webp',
-   s: [['Vraag in beeld', 'Wat ontbreekt er nog aan de wereld?'], ['Een kind denkt na en antwoordt', '"Een glijbaan. Naar school."'], ['Woo pakt zijn kwast', 'Woo is al begonnen.']],
-   w: 'Eén vraag aan kinderen van 4 tot 9 jaar. Niets voorgezegd.', y: 'Moeders sturen dit door naar andere moeders. En elk antwoord is stof voor een nieuwe strip.', c: 'Op de muur achter het kind verschijnt een schets van het antwoord.'},
+   s: [['Moeder stelt de vraag', 'Wat ontbreekt er nog aan de wereld?'], ['Kind denkt heel lang na', '"Een glijbaan. Naar school."'], ['Moeder houdt zich groot', '"En wie gaat dat betalen?" "Jij."']],
+   c: 'Een moeder en haar kind, aan de keukentafel.', w: 'Eén vraag, geen script. De antwoorden zijn van het kind, de reactie is van mama.', y: 'Moeders sturen dit door naar andere moeders. En elk antwoord is stof voor een nieuwe strip.'},
   {n: 'Zelf aangekleed', b: '#83C3B8', t: '#191814', img: 'shirt-voor.webp',
-   s: [['Dichte slaapkamerdeur', 'Vandaag kleedt hij zich zelf aan.'], ['De deur gaat open', 'Regenlaarzen. Tutu. Zwembril.'], ['Moeder kijkt, zegt niks', 'Staat hem goed.']],
-   w: 'Kinderen kiezen hun outfit helemaal zelf. Het shirt past overal bij.', y: 'Elke ouder kent dit moment. Het is grappig, makkelijk na te doen en zegt precies waar je merk voor staat.', c: 'Ouders kunnen zelf meedoen met hun eigen video.'},
+   s: [['Moeder voor een dichte deur', 'Vandaag kleedt hij zich zelf aan.'], ['De deur gaat open', 'Regenlaarzen. Tutu. Zwembril.'], ['Moeder slikt haar commentaar in', 'Staat je goed, schat.']],
+   c: 'Een kind met een eigen smaak en een moeder die niks mag zeggen.', w: 'Het kind kiest de hele outfit. Alleen het shirt staat vast.', y: 'Elke moeder kent dit moment. Het is grappig en zegt precies waar je merk voor staat.'},
   {n: 'Stap erdoor', b: '#191814', t: '#F8E6CF', img: 'portaal.webp',
-   s: [['Grijze stoep, gewone jas', 'Een doodgewone maandag.'], ['Het kind raakt het kader aan', 'Wat zit hierachter?'], ['Eén stap, nieuwe wereld', 'Een wereld van jezelf.']],
-   w: 'Een kind stapt door The Moving Frame en komt er ergens anders uit.', y: 'De overgang houdt mensen vast tot het einde, en het kader maakt je merk in één tel herkenbaar.', c: 'Dit wordt ook de launchvideo en de belangrijkste advertentie.'},
-  {n: 'Van engineer naar kidswear', b: '#F8E6CF', t: '#191814', img: 'shirt-achter.webp',
-   s: [['Busra, recht in de camera', 'Ik kom uit de engineering.'], ['Lege kledingrekken', 'En vond niks leuks voor mijn kind.'], ['De doos gaat open', 'Dus maak ik het zelf.']],
-   w: 'Jij vertelt hoe het merk ontstaat: samples, twijfels, foutjes en trots.', y: 'Mensen kopen van een nieuw merk als ze weten wie erachter zit. En nog niet af zijn past bij je verhaal.', c: 'Een deel film je zelf met je telefoon. Wij geven de vragen en monteren.'},
-  {n: 'Woo Comics in beweging', b: '#F8E6CF', t: '#191814', vol: 1, imgs: ['vak-1.jpg', 'vak-2.jpg', ''],
-   s: [['Eerste vakje beweegt', 'Iedereen zingt dezelfde noot.'], ['Tweede vakje', 'Behalve Woo.'], ['Leeg vakje', 'En toen? Teken het zelf.']],
-   w: 'Jouw strips, kort tot leven gebracht en altijd met een open einde.', y: 'Kinderen willen weten hoe het afloopt. Ouders zien de gedachte achter het merk zonder dat je die hoeft uit te leggen.', c: 'Ook als post om doorheen te vegen, met een leeg vakje aan het eind.'}
+   s: [['Kind sleept het kader mee', 'Mam, hou eens vast.'], ['Eén stap erdoor', 'Aan de andere kant is alles anders.'], ['Moeder kijkt om de rand', '"Mag ik ook?"']],
+   c: 'Een kind dat voorgaat en een moeder die volgt.', w: 'Het kind stapt door The Moving Frame en staat ineens op een andere plek, met het shirt aan.', y: 'De overgang houdt mensen vast tot het einde. Dit is ook de launchvideo.'},
+  {n: 'Mama begint een merk', b: '#F8E6CF', t: '#191814', img: 'shirt-achter.webp',
+   s: [['Busra, recht in de camera', 'Ik kom uit de engineering.'], ['Bij een kledingrek', 'En vond niks leuks voor mijn kind.'], ['De doos met samples gaat open', 'Dus maak ik het zelf.']],
+   c: 'Jij, met de eerste moeders en kinderen die het shirt passen.', w: 'Hoe het merk ontstaat: samples, twijfels, foutjes en trots.', y: 'Mensen kopen eerder van een nieuw merk als ze weten wie erachter zit. En jij bent zelf de doelgroep.'},
+  {n: 'Voorlezen met Woo', b: '#F8E6CF', t: '#191814', vol: 1, imgs: ['vak-1.jpg', 'vak-2.jpg', ''],
+   s: [['Moeder leest de strip voor', 'Iedereen zingt dezelfde noot.'], ['Kind wijst Woo aan', '"Behalve hij!"'], ['Het laatste vakje is leeg', 'En toen? Het kind mag het zeggen.']],
+   c: 'Een moeder en kind samen op de bank.', w: 'Een Woo Comic zonder einde. Het kind verzint en tekent hoe het afloopt.', y: 'Je leert Woo kennen door de ogen van een kind, zonder dat iemand het merk hoeft uit te leggen.'}
 ];
 let nu = 0, shot = 0;
 $('lijst').innerHTML = series.map((s, i) => `<button role="tab" id="serie-${i}" aria-controls="uitleg">${s.n}</button>`).join('');
@@ -85,7 +92,7 @@ const toonShot = () => {
 const toonSerie = i => {
   nu = i; shot = 0; const s = series[i];
   tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; });
-  $('uitleg').innerHTML = `<h3>${s.n}</h3><dl><dt>Wat je ziet</dt><dd>${s.w}</dd><dt>Waarom het werkt</dt><dd>${s.y}</dd><dt>Extra</dt><dd>${s.c}</dd></dl>`;
+  $('uitleg').innerHTML = `<h3>${s.n}</h3><dl><dt>Wie er meespelen</dt><dd>${s.c}</dd><dt>Wat je ziet</dt><dd>${s.w}</dd><dt>Waarom het werkt</dt><dd>${s.y}</dd></dl>`;
   toonShot();
 };
 tabs.forEach((t, i) => {
@@ -95,34 +102,39 @@ tabs.forEach((t, i) => {
 $('scherm').onclick = () => { shot = (shot + 1) % 3; toonShot(); };
 toonSerie(0);
 
-/* Advertentiebudget: teaser, launch en vervolg tellen op tot het pakketbedrag */
-const ads = [[200, 300, 100], [300, 400, 200], [400, 500, 350]];
-const uitleg = ['Bereik en aanmeldingen voor de wachtlijst', 'Verkeer naar het shirt', 'Terughalen wie al eens keek'];
-const toonAds = i => {
-  const a = ads[i], tot = a.reduce((x, y) => x + y);
-  all('button', $('kies')).forEach((b, j) => b.setAttribute('aria-pressed', i === j));
-  $('fasen').innerHTML = ['Teaser', 'Launch', 'Vervolg'].map((n, j) => `<div class="fase"><b>${n}</b><div class="baan" style="--w:${a[j] / 500 * 78}%"><i></i><b>€${a[j]}</b></div><small>${uitleg[j]}${i === 2 && j === 2 ? ', plus een test op TikTok' : ''}</small></div>`).join('')
-    + `<p style="margin:20px 0 0"><b>Samen €${nl(tot)}</b></p>`;
-  const r = (n, s) => nl(Math.round(n / s) * s);
-  $('vert').textContent = `${r(tot / 14 * 1000, 1000)} tot ${r(tot / 8 * 1000, 1000)}`;
-  $('klik').textContent = `${r(tot / .7, 50)} tot ${r(tot / .45, 50)}`;
-};
-all('button', $('kies')).forEach((b, i) => b.onclick = () => toonAds(i)); toonAds(1);
+/* Advertentiebudget: losse keuze, dezelfde stand in beide blokken */
+const budget = [0, 300, 600, 900], verdeling = [.2, .5, .3];
+const fase = [['Voorverkoop', 'Rustig opstarten, een klein bedrag per dag'], ['Launch', 'Naar het shirt, met de beste video\u2019s'], ['Vervolg', 'Terughalen wie al eens keek']];
+const pakket = [['De kier', 3000], ['De doorgang', 3975], ['De wereld', 4950]];
+let ad = 0, pk = 1;
+const knoppen = (id, namen, kies) => { $(id).innerHTML = namen.map(n => `<button type="button">${n}</button>`).join(''); all('button', $(id)).forEach((b, i) => b.onclick = () => { kies(i); toon(); }); };
+const druk = (id, i) => all('button', $(id)).forEach((b, k) => b.setAttribute('aria-pressed', i === k));
+const rond = (n, s) => nl(Math.round(n / s) * s);
+function toon() {
+  const t = budget[ad];
+  druk('kies', ad); druk('somAds', ad); druk('somPakket', pk);
+  $('uitkomst').hidden = $('reken').hidden = !t;
+  $('fasen').innerHTML = t ? fase.map(([n, u], k) => `<div class="fase"><b>${n}</b><div class="baan" style="--w:${t * verdeling[k] / 450 * 76}%"><i></i><b>€${t * verdeling[k]}</b></div><small>${u}</small></div>`).join('')
+    : '<p style="font-size:19px">Alles organisch op Instagram en TikTok. Je groeit rustiger en ziet eerst welke video\u2019s aanslaan. Later alsnog adverteren kan altijd.</p>';
+  if (t) { $('vert').textContent = `${rond(t / 14 * 1000, 1000)} tot ${rond(t / 8 * 1000, 1000)}`; $('klik').textContent = `${rond(t / .7, 10)} tot ${rond(t / .45, 10)}`; }
+  const tot = pakket[pk][1] + t;
+  $('totaal').textContent = '€' + nl(tot);
+  $('oordeel').textContent = (tot <= 4000 ? 'Past binnen je budget van €4.000.' : `€${nl(tot - 4000)} boven je budget van €4.000.`) + ' Exclusief btw.';
+}
+const namen = budget.map(b => b ? '€' + b : 'Geen');
+knoppen('kies', namen, i => ad = i); knoppen('somAds', namen, i => ad = i); knoppen('somPakket', pakket.map(p => p[0]), i => pk = i);
+toon();
 
 /* Vergelijking */
-const pakket = ['De kier', 'De doorgang', 'De wereld'];
 $('tabel').innerHTML = [
-  ['Totaal, excl. btw', '€3.000', '€4.000', '€5.000'],
-  ['Waarvan advertenties', '€600', '€900', '€1.250'],
-  ["Korte video's", '8', '12', '16'],
-  ['Strips en visuals', '8', '12', '16'],
-  ['Opnames', '1 middag', '1 dag', '1 dag en 1 middag'],
-  ['The Moving Frame', 'Klein, voor de lens', "Zo'n 2 meter hoog", "Zo'n 2 meter hoog, plus een middag voor gezinnen"],
-  ['Advertenties op', 'Instagram', 'Instagram', 'Instagram en een test op TikTok'],
-  ['Moeders die meedoen', 'Geen', '3', '8'],
-  ['Raamstickers van Woo in Eindhoven', 'Nee', 'Nee', 'Ja'],
-  ['Mails aan de wachtlijst', '1', '2', '4'],
-  ['Samen terugkijken', 'Halverwege en aan het eind', 'Elke maand', 'Elke twee weken'],
-  ['Idee voor drop twee', 'Advies in de eindevaluatie', 'Advies in de eindevaluatie', 'Uitgewerkt campagneconcept']
-].map(([k, ...v]) => `<tr><th scope="row">${k}</th>${v.map((x, i) => `<td data-p="${pakket[i]}">${x}</td>`).join('')}</tr>`).join('');
+  ['Prijs, excl. btw', '€3.000', '€3.975', '€4.950'],
+  ["Korte video's", '6', '8', '10'],
+  ['Opnames', '1 halve dag', '1 hele dag', '2 halve dagen, voor en na de launch'],
+  ['Moeders met kind', '2', '3', '4'],
+  ["Bewerkte foto's", '10', '25', '30'],
+  ['Strips en visuals', '4', '8', '10'],
+  ['Beheer Meta-advertenties', 'Ja', 'Ja', 'Ja'],
+  ['TikTok', 'Organisch', 'Organisch', 'Organisch'],
+  ['Advertentiebudget', 'Zelf te kiezen', 'Zelf te kiezen', 'Zelf te kiezen']
+].map(([k, ...v]) => `<tr><th scope="row">${k}</th>${v.map((x, i) => `<td data-p="${pakket[i][0]}">${x}</td>`).join('')}</tr>`).join('');
 }
