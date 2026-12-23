@@ -107,22 +107,21 @@ const budget = [0, 300, 600, 900], verdeling = [.2, .5, .3];
 const fase = [['Voorverkoop', 'Rustig opstarten, een klein bedrag per dag'], ['Launch', 'Naar het shirt, met de beste video\u2019s'], ['Vervolg', 'Terughalen wie al eens keek']];
 const pakket = [['De kier'], ['De doorgang'], ['De wereld']];
 /* Per onderdeel: naam, bedrag per 4 weken per pakket, uitleg (één tekst of één per pakket) */
-const verdeeld = ' We verdelen ze over de twaalf weken.';
 const regels = [
-  ['Strategie en contentplan', [100, 100, 125], 'Een kick-off met jou, de keuze van de videoseries en een contentkalender voor alle twaalf weken. Jij geeft akkoord voordat we beginnen.'],
-  ['Voorbereiding', [75, 100, 125], 'Een draaiboek per video, moeders en kinderen zoeken en inplannen, de toestemmingen en een draagbaar checkerkader van ongeveer een meter.'],
-  ['Filmen', [200, 275, 400], ['Eén keer een halve dag met z\u2019n tweeën op locatie, met 2 moeders en hun kind.', 'Eén keer een hele dag met z\u2019n tweeën op locatie, met 3 moeders en hun kind.', 'Twee keer een halve dag met z\u2019n tweeën op locatie, met in totaal 4 moeders en hun kind.'].map(x => x + verdeeld.replace('ze', 'de video\u2019s'))],
-  ['Montage', [225, 325, 425], [2, 3, 4].map(n => `Elke 4 weken ${n} verticale video\u2019s van maximaal 60 seconden, met ondertiteling, geluid en kleurcorrectie.`)],
+  ['Strategie en contentplan', [75, 100, 125], 'Een kick-off met jou, de keuze van de videoseries en een contentkalender voor alle twaalf weken. Jij geeft akkoord voordat we beginnen.'],
+  ['Voorbereiding', [100, 150, 175], 'Een draaiboek per video, moeders en kinderen zoeken en inplannen, de toestemmingen en een draagbaar checkerkader van ongeveer een meter.'],
+  ['Filmen', [350, 525, 700], [['Twee', 3], ['Drie', 4], ['Vier', 5]].map(([k, g]) => `${k} keer een halve dag met z\u2019n tweeën op locatie, met in totaal ${g} moeders en hun kind. De opnames zijn verspreid over de looptijd.`)],
+  ['Montage', [400, 600, 775], [4, 6, 8].map(n => `Elke 4 weken ${n} verticale video\u2019s van maximaal 60 seconden, met ondertiteling, geluid en kleurcorrectie.`)],
   ['Fotografie', [100, 150, 175], [4, 8, 10].map(n => `Elke 4 weken ${n} bewerkte foto\u2019s van kinderen in het shirt, door ons gemaakt tijdens de opnames. Ook voor je webshop.`)],
   ['Strips en visuals', [75, 100, 125], [2, 3, 4].map(n => `Elke 4 weken ${n} posts met Woo, gemaakt met jouw eigen tekeningen.`)],
-  ['Plaatsen en bijschriften', [100, 125, 125], 'Je accounts op Instagram en TikTok ingericht, bijschriften geschreven en alles ingepland en geplaatst.'],
+  ['Plaatsen en bijschriften', [100, 125, 150], 'Je accounts op Instagram en TikTok ingericht, bijschriften geschreven en alles ingepland en geplaatst.'],
   ['Meta-advertenties beheren', [100, 100, 100], 'Je advertentieaccount ingericht, de advertenties gemaakt van je beste video\u2019s en tussentijds bijgestuurd.'],
-  ['Evaluatie', [25, 50, 50], ['Aan het eind de resultaten op een rij, met advies voor drop twee.', 'Halverwege en aan het eind de resultaten op een rij, met advies voor drop twee.', 'Halverwege en aan het eind de resultaten op een rij, met advies voor drop twee.']]
+  ['Evaluatie', [25, 50, 75], ['Aan het eind de resultaten op een rij, met advies voor drop twee.', 'Halverwege en aan het eind de resultaten op een rij, met advies voor drop twee.', 'Na elk blok de resultaten op een rij, en aan het eind advies voor drop twee.']]
 ];
-const aantal = [[2, 2, 4], [3, 3, 8], [4, 4, 10]];
+const aantal = [[4, 2, 4], [6, 3, 8], [8, 4, 10]];
 const blokken = [['Week 1 t/m 4', 'Aanloop'], ['Week 5 t/m 8', 'Launch'], ['Week 9 t/m 12', 'Doorbouwen']];
 pakket.forEach((p, i) => { p[2] = regels.reduce((t, r) => t + r[1][i], 0); p[1] = p[2] * 3; });
-let ad = 0, pk = 1;
+let ad = 0, pk = 0;
 const knoppen = (id, namen, kies) => { $(id).innerHTML = namen.map(n => `<button type="button">${n}</button>`).join(''); all('button', $(id)).forEach((b, i) => b.onclick = () => { kies(i); toon(); }); };
 const druk = (id, i) => all('button', $(id)).forEach((b, k) => b.setAttribute('aria-pressed', i === k));
 const rond = (n, s) => nl(Math.round(n / s) * s);
