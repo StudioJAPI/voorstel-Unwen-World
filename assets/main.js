@@ -71,7 +71,10 @@ const series = [
    w: 'Het kind kiest de hele outfit en gaat zo de deur uit. Moeder mag niks zeggen. Alleen het shirt staat vast.', p: 'Slaapkamer, speeltuin, op de fiets, in een regenplas.', y: 'Je ziet het shirt in het echte leven, op het moment dat een kind helemaal zichzelf is.'},
   {n: 'Mama begint een merk', g: 'Vast format', b: '#F8E6CF', t: '#191814', img: 'shirt-achter.webp',
    s: [['Busra, recht in de camera', 'Ik kom uit de engineering.'], ['Bij een kledingrek', 'En vond niks leuks voor mijn kind.'], ['De doos met samples gaat open', 'Dus maak ik het zelf.']],
-   w: 'Jouw verhaal in afleveringen: waarom je dit doet, de eerste sample, de twijfels en de eerste bestelling.', p: 'Bij jou thuis, tussen de dozen.', y: 'Mensen kopen eerder van een nieuw merk als ze weten wie erachter zit. En jij bent zelf de doelgroep.'},
+   w: 'Jouw verhaal in afleveringen: waarom je dit doet, de eerste sample, de twijfels en de eerste bestelling.', p: 'Bij jou thuis, tussen de dozen.', y: 'Mensen kopen eerder van een nieuw merk als ze weten wie erachter zit. En jij bent zelf de doelgroep.',
+   alt: {n: 'Een kind legt het uit', b: '#F8E6CF', t: '#191814', img: 'shirt-voor.webp',
+    s: [['Handen maken een doos open', '"Dit is dus een merk."'], ['Stof, labels en tekeningen op tafel', '"Het is nog niet af. Dat hoort."'], ['Het shirt wordt opgevouwen', '"En nu mag jij."']],
+    w: 'Hetzelfde verhaal, maar een kind vertelt het als voice-over. Van jou zie je alleen je handen: uitpakken, vergelijken, opvouwen, versturen.', p: 'Boven je werktafel, alles van dichtbij.', y: 'Mensen zien nog steeds hoe het merk ontstaat, en een kinderstem past precies bij waar je voor staat.'}},
   {n: 'Stap erdoor', g: 'Special bij de launch', b: '#191814', t: '#F8E6CF', img: 'portaal.webp',
    s: [['Kind sleept het kader mee', 'Mam, hou eens vast.'], ['Eén stap erdoor', 'Aan de andere kant is alles anders.'], ['Moeder kijkt om de rand', '"Mag ik ook?"']],
    w: 'Een kind stapt door The Moving Frame en staat ineens op een andere plek, met het shirt aan.', p: 'Van een gewone stoep naar het bos, het strand of de skatebaan.', y: 'De overgang houdt mensen vast tot het einde. Dit is de launchvideo.'},
@@ -79,20 +82,22 @@ const series = [
    s: [['Moeder leest de strip voor', 'Iedereen zingt dezelfde noot.'], ['Kind wijst Woo aan', '"Behalve hij!"'], ['Het laatste vakje is leeg', 'En toen? Het kind mag het zeggen.']],
    w: 'Een Woo Comic zonder einde. Het kind verzint en tekent hoe het afloopt.', p: 'Samen op de bank.', y: 'Je leert Woo kennen door de ogen van een kind, zonder dat iemand het merk hoeft uit te leggen.'}
 ];
-let nu = 0, shot = 0;
+let nu = 0, shot = 0, zonder = false;
+const versie = () => zonder && series[nu].alt || series[nu];
 $('lijst').innerHTML = series.map((s, i) => `<button role="tab" id="serie-${i}" aria-controls="uitleg"><small>${s.g}</small>${s.n}</button>`).join('');
 const tabs = all('button', $('lijst'));
 const toonShot = () => {
-  const s = series[nu], f = s.imgs ? s.imgs[shot] : s.img, im = $('beeld');
+  const s = versie(), f = s.imgs ? s.imgs[shot] : s.img, im = $('beeld');
   $('scherm').style.cssText = `--b:${s.b};--t:${s.t}`;
   $('shot').textContent = s.s[shot][0]; $('tekst').textContent = s.s[shot][1];
   im.style.display = f ? '' : 'none'; if (f) im.src = P + f; im.className = s.vol ? 'vol' : '';
   all('i', $('stand')).forEach((x, i) => x.classList.toggle('nu', i <= shot));
 };
 const toonSerie = i => {
-  nu = i; shot = 0; const s = series[i];
+  nu = i; shot = 0; const s = versie(), keus = series[i].alt;
   tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; });
-  $('uitleg').innerHTML = `<h3>${s.n}</h3><dl><dt>Wat je ziet</dt><dd>${s.w}</dd><dt>Waar we filmen</dt><dd>${s.p}</dd><dt>Waarom het werkt</dt><dd>${s.y}</dd></dl>`;
+  $('uitleg').innerHTML = `<h3>${s.n}</h3>${keus ? `<div class="kies" role="group" aria-label="Wil je zelf in beeld?"><button type="button" aria-pressed="${!zonder}">Met jou in beeld</button><button type="button" aria-pressed="${zonder}">Zonder jou in beeld</button></div>` : ''}<dl><dt>Wat je ziet</dt><dd>${s.w}</dd><dt>Waar we filmen</dt><dd>${s.p}</dd><dt>Waarom het werkt</dt><dd>${s.y}</dd></dl>`;
+  all('.kies button', $('uitleg')).forEach((b, k) => b.onclick = () => { zonder = k === 1; toonSerie(i); all('.kies button', $('uitleg'))[k].focus(); });
   toonShot();
 };
 tabs.forEach((t, i) => {
