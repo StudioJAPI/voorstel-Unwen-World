@@ -140,7 +140,7 @@ function toon() {
   $('regels').innerHTML = regels.map(([n, e, x]) => `<li class="regel"><b>${n}</b><span>${Array.isArray(x) ? x[pk] : x}</span><b class="bedrag">€${nl(e[pk])}</b></li>`).join('');
   $('subnaam').textContent = pakket[pk][0] + ', per 4 weken';
   const btw = n => (n * 1.21).toLocaleString('nl-NL', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-  $('subbtw').innerHTML = `<b>3 x €${nl(per4)} = €${nl(prijs)} voor twaalf weken.</b> Met 21% btw is dat €${btw(per4)} per 4 weken, €${btw(prijs)} in totaal.`;
+  $('subbtw').innerHTML = `<b>3 x €${nl(per4)} = €${nl(prijs)} voor 3 maanden.</b> Met 21% btw is dat €${btw(per4)} per 4 weken, €${btw(prijs)} in totaal.`;
   $('subbedrag').textContent = '€' + nl(per4);
   $('adbedrag').textContent = '€' + t;
   $('totaal').textContent = '€' + nl(tot);
