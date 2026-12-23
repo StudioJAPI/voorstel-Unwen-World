@@ -187,23 +187,27 @@ header .knop{min-height:44px;padding:6px 20px;font-size:16px}
 .pakket.advies .knop:hover{background:var(--inkt);color:var(--papier)}
 .pakket.advies .in>.raad{font-weight:800;margin-bottom:6px}
 @media(max-width:960px){.pakketten{grid-template-columns:1fr;max-width:560px;margin-inline:auto}.pakket.advies{order:-1}.pakket:not(.advies){margin-top:0}}
-.vergelijk{margin-top:64px}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.4}
-th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:2px solid var(--inkt);vertical-align:top;width:25%}
-thead th{font-family:var(--kop);font-weight:400;font-size:21px}
-tbody th{font-weight:750}
-@media(max-width:700px){thead{display:none}tr{display:block;padding:14px 0;border-bottom:2px solid var(--inkt)}th,td{display:block;width:auto;border:0;padding:2px 0}tbody th{font-size:18px;margin-bottom:4px}td::before{content:attr(data-p) ": ";font-weight:650}}
 .twee{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);margin-top:64px}
 .twee h3{margin-bottom:18px}
 @media(max-width:760px){.twee{grid-template-columns:1fr}}
 
-.som{margin-top:56px;background:var(--lucht);border:3px solid var(--inkt);border-radius:22px;padding:clamp(22px,3vw,36px)}
-.somrij{display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:24px 32px;margin-top:20px;align-items:end}
-.somrij p{margin:0 0 10px}.som .kies{margin:0}
-.som .kies button{border-color:var(--inkt)}.som .kies button[aria-pressed=true]{background:var(--inkt);color:var(--papier)}
-.som .tot b{display:block;font:400 clamp(40px,4.6vw,56px)/1.05 var(--kop)}
-@media(max-width:960px){.somrij{grid-template-columns:1fr}}
+.bon{margin-top:64px;background:#FFFBF3;border:3px solid var(--inkt);border-radius:22px;overflow:hidden}
+.bon .kies{margin:0}
+.bon .kies button{color:var(--inkt);border-color:var(--inkt)}.bon .kies button[aria-pressed=true]{background:var(--inkt);color:var(--papier)}
+.bonkop{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;padding:clamp(22px,3vw,36px)}
+.bonkop>div:first-child{flex:1 1 340px}
+.bonkop h3{font-size:clamp(28px,3.2vw,40px)}.bonkop p{margin:12px 0 0}
+.samen{max-width:none;margin:0;padding:18px clamp(22px,3vw,36px);background:var(--lucht);border-block:3px solid var(--inkt);font-weight:700;font-size:18px}
+.regel{display:grid;grid-template-columns:15em 1fr 6em;gap:6px 28px;padding:18px clamp(22px,3vw,36px);border-bottom:2px solid var(--inkt);line-height:1.5}
+.regel>b:first-child{font-size:18px}
+.regel span,.regel p{max-width:62ch;margin:0}
+.bedrag{text-align:right;font-variant-numeric:tabular-nums;font-size:18px}
+.regel.sub{border-top:1px solid var(--inkt);background:var(--papier)}
+.adsregel p{margin-bottom:12px}
+.bon .tot{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;justify-content:space-between;background:var(--bordeaux);color:var(--papier);padding:22px clamp(22px,3vw,36px)}
+.bon .tot div b{display:block;font-size:20px}
+.bon .tot>b{font:400 clamp(44px,5vw,62px)/1.05 var(--kop)}
+@media(max-width:760px){.regel{grid-template-columns:1fr auto}.regel>span,.regel>div{grid-column:1/-1;grid-row:2}}
 
 /* zorgvuldig */
 .zorg{display:grid;grid-template-columns:4fr 7fr;gap:clamp(28px,6vw,88px);align-items:center}

@@ -105,7 +105,21 @@ toonSerie(0);
 /* Advertentiebudget: losse keuze, dezelfde stand in beide blokken */
 const budget = [0, 300, 600, 900], verdeling = [.2, .5, .3];
 const fase = [['Voorverkoop', 'Rustig opstarten, een klein bedrag per dag'], ['Launch', 'Naar het shirt, met de beste video\u2019s'], ['Vervolg', 'Terughalen wie al eens keek']];
-const pakket = [['De kier', 3000], ['De doorgang', 3975], ['De wereld', 4950]];
+const pakket = [['De kier'], ['De doorgang'], ['De wereld']];
+/* Per onderdeel: naam, bedragen per pakket, wat je krijgt (één tekst of één per pakket) */
+const regels = [
+  ['Strategie en contentplan', [375, 375, 450], 'Een kick-off met jou, de keuze van de videoseries en een contentkalender voor twaalf weken. Jij geeft akkoord voordat we beginnen.'],
+  ['Voorbereiding', [225, 375, 375], 'Een draaiboek per video, het vinden en inplannen van de gezinnen, de toestemmingen en een draagbaar checkerkader van ongeveer een meter.'],
+  ['Filmen', [600, 750, 1200], ['Een halve dag met z\u2019n tweeën op locatie, met 2 moeders en hun kind.', 'Een hele dag met z\u2019n tweeën op locatie, met 3 moeders en hun kind.', 'Twee halve dagen met z\u2019n tweeën op locatie, voor en na de launch, met in totaal 4 moeders en hun kind.']],
+  ['Montage', [675, 900, 1125], [6, 8, 10].map(n => `${n} verticale video\u2019s van maximaal 60 seconden, met ondertiteling, geluid en kleurcorrectie. Klaar voor Instagram en TikTok.`)],
+  ['Fotografie', [300, 450, 525], [10, 25, 30].map(n => `${n} bewerkte foto\u2019s van kinderen in het shirt, gemaakt tijdens de opnames. In hoge kwaliteit, voor je webshop en je socials.`)],
+  ['Strips en visuals', [150, 300, 375], [4, 8, 10].map(n => `${n} posts met Woo, gemaakt met jouw eigen tekeningen. Denk aan strips zonder einde en aankondigingen.`)],
+  ['Plaatsen en bijschriften', [300, 375, 450], 'Je accounts op Instagram en TikTok ingericht, bijschriften geschreven en alles ingepland en geplaatst.'],
+  ['Meta-advertenties beheren', [300, 300, 300], 'Je advertentieaccount ingericht, de advertenties gemaakt van je beste video\u2019s en tussentijds bijgestuurd.'],
+  ['Evaluatie', [75, 150, 150], ['Aan het eind de resultaten op een rij, met advies voor drop twee.', 'Halverwege en aan het eind de resultaten op een rij, met advies voor drop twee.', 'Halverwege en aan het eind de resultaten op een rij, met advies voor drop twee.']]
+];
+const aantal = [[6, 4, 10], [8, 8, 25], [10, 10, 30]];
+pakket.forEach((p, i) => p[1] = regels.reduce((t, r) => t + r[1][i], 0));
 let ad = 0, pk = 1;
 const knoppen = (id, namen, kies) => { $(id).innerHTML = namen.map(n => `<button type="button">${n}</button>`).join(''); all('button', $(id)).forEach((b, i) => b.onclick = () => { kies(i); toon(); }); };
 const druk = (id, i) => all('button', $(id)).forEach((b, k) => b.setAttribute('aria-pressed', i === k));
@@ -118,23 +132,17 @@ function toon() {
     : '<p style="font-size:19px">Alles organisch op Instagram en TikTok. Je groeit rustiger en ziet eerst welke video\u2019s aanslaan. Later alsnog adverteren kan altijd.</p>';
   if (t) { $('vert').textContent = `${rond(t / 14 * 1000, 1000)} tot ${rond(t / 8 * 1000, 1000)}`; $('klik').textContent = `${rond(t / .7, 10)} tot ${rond(t / .45, 10)}`; }
   const tot = pakket[pk][1] + t;
+  const [v, z, f] = aantal[pk], prijs = pakket[pk][1];
+  $('samen').textContent = `In twaalf weken: ${v} video\u2019s, ${z} strips en visuals en ${f} foto\u2019s. Samen minstens ${v + z} posts op Instagram, en alle video\u2019s ook op TikTok.`;
+  $('regels').innerHTML = regels.map(([n, e, x]) => `<li class="regel"><b>${n}</b><span>${Array.isArray(x) ? x[pk] : x}</span><b class="bedrag">€${nl(e[pk])}</b></li>`).join('');
+  $('subnaam').textContent = pakket[pk][0];
+  $('subbtw').textContent = `Met 21% btw is dit €${(prijs * 1.21).toLocaleString('nl-NL', {minimumFractionDigits: 2})}.`;
+  $('subbedrag').textContent = '€' + nl(prijs);
+  $('adbedrag').textContent = '€' + t;
   $('totaal').textContent = '€' + nl(tot);
   $('oordeel').textContent = (tot <= 4000 ? 'Past binnen je budget van €4.000.' : `€${nl(tot - 4000)} boven je budget van €4.000.`) + ' Exclusief btw.';
 }
 const namen = budget.map(b => b ? '€' + b : 'Geen');
 knoppen('kies', namen, i => ad = i); knoppen('somAds', namen, i => ad = i); knoppen('somPakket', pakket.map(p => p[0]), i => pk = i);
 toon();
-
-/* Vergelijking */
-$('tabel').innerHTML = [
-  ['Prijs, excl. btw', '€3.000', '€3.975', '€4.950'],
-  ["Korte video's", '6', '8', '10'],
-  ['Opnames', '1 halve dag', '1 hele dag', '2 halve dagen, voor en na de launch'],
-  ['Moeders met kind', '2', '3', '4'],
-  ["Bewerkte foto's", '10', '25', '30'],
-  ['Strips en visuals', '4', '8', '10'],
-  ['Beheer Meta-advertenties', 'Ja', 'Ja', 'Ja'],
-  ['TikTok', 'Organisch', 'Organisch', 'Organisch'],
-  ['Advertentiebudget', 'Zelf te kiezen', 'Zelf te kiezen', 'Zelf te kiezen']
-].map(([k, ...v]) => `<tr><th scope="row">${k}</th>${v.map((x, i) => `<td data-p="${pakket[i][0]}">${x}</td>`).join('')}</tr>`).join('');
 }
