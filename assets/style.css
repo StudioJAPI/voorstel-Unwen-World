@@ -53,14 +53,15 @@ header .knop{min-height:44px;padding:6px 20px;font-size:16px}
 .opening svg{position:absolute;inset:0;width:100%;height:100%}
 .opening .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-bottom:30px}
 .opening h1{font-size:clamp(44px,5.7vw,88px);max-width:7.2em;line-height:1.12}
-.opening p{font-size:clamp(17px,1.45vw,21px);max-width:23em;margin:22px 0 28px}
+.opening p{font-size:clamp(17px,1.45vw,21px);max-width:min(23em,36vw);margin:22px 0 28px}
+.opening .knoppen{max-width:38vw}
 .opening .voor{margin:0 0 14px;font-size:17px;font-weight:650}
-@media(max-width:860px){
+@media(max-width:1020px){
 .opening{height:auto;min-height:0;padding-top:12px}
 .opening .wrap{height:auto;padding-bottom:72px}
 .opening h1{font-size:clamp(46px,13vw,76px)}
-.opening p{max-width:34em}
-.opening svg{position:static;height:auto;aspect-ratio:982/941;display:block}
+.opening p{max-width:34em}.opening .knoppen{max-width:none}
+.opening svg{position:static;height:auto;width:min(100%,560px);margin-inline:auto;aspect-ratio:982/941;display:block}
 }
 
 /* gesprek */

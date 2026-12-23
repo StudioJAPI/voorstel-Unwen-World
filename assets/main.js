@@ -5,7 +5,7 @@ const nl = n => n.toLocaleString('nl-NL');
 
 /* Opening: Woo kijkt de bezoeker na */
 const svg = $('woo'), pupils = all('.pupil');
-const smal = matchMedia('(max-width:860px)');
+const smal = matchMedia('(max-width:1020px)');
 const kader = () => svg.setAttribute('viewBox', smal.matches ? '690 0 982 941' : '0 0 1672 941');
 kader(); smal.addEventListener('change', kader);
 addEventListener('pointermove', e => {
