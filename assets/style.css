@@ -157,11 +157,9 @@ header .knop{min-height:44px;padding:6px 20px;font-size:16px}
 .vertel h3{font-size:clamp(28px,3.1vw,42px);margin:2px 0 8px}
 .vertel .wanneer{font-weight:800}
 .vertel ul{display:grid;gap:7px 26px;margin:10px 0 0}
-.vertel li{position:relative;padding-left:20px;font-size:17px;line-height:1.4}
+.vertel li{position:relative;padding-left:22px;font-size:18px;line-height:1.35;font-weight:550}
 .vertel li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;background:var(--bordeaux);border-radius:46% 54% 60% 40%}
 .launch .vertel li::before{background:var(--papier)}
-.vertel .jij{margin-top:16px;padding-top:12px;border-top:2.5px solid currentColor;font-size:16px;max-width:none}
-@media(min-width:1000px){.jan .vertel ul,.door .vertel ul,.launch .vertel ul{grid-template-columns:1fr 1fr}.jan .vertel,.door .vertel{padding-right:64px}.aanloop .vertel{padding-right:40px}}
 .feb .beeldvak{background:#F2C14E;position:relative}
 .feb .beeldvak img{position:absolute;inset:14px 0 10px;height:calc(100% - 24px);object-fit:contain}
 .launch .beeldvak{background:repeating-conic-gradient(from 4deg at 50% 62%,#83C3B8 0 9deg,#F8E6CF 9deg 18deg)}
