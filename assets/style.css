@@ -140,7 +140,7 @@ header .knop{min-height:44px;padding:6px 20px;font-size:16px}
 
 /* planning */
 .stripblad{display:grid;grid-template-columns:repeat(24,1fr);gap:18px 0;padding-top:10px}
-.stripblad li{position:relative}
+.stripblad>li{position:relative}
 .jan{grid-column:1/15}.feb{grid-column:15/25}
 .aanloop{grid-column:1/12}.launch{grid-column:12/25}
 .door{grid-column:1/16}.leeg{grid-column:16/25}
@@ -156,6 +156,12 @@ header .knop{min-height:44px;padding:6px 20px;font-size:16px}
 .vertel p{margin:0;font-size:17px;line-height:1.5;max-width:46ch}
 .vertel h3{font-size:clamp(28px,3.1vw,42px);margin:2px 0 8px}
 .vertel .wanneer{font-weight:800}
+.vertel ul{display:grid;gap:7px 26px;margin:10px 0 0}
+.vertel li{position:relative;padding-left:20px;font-size:17px;line-height:1.4}
+.vertel li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;background:var(--bordeaux);border-radius:46% 54% 60% 40%}
+.launch .vertel li::before{background:var(--papier)}
+.vertel .jij{margin-top:16px;padding-top:12px;border-top:2.5px solid currentColor;font-size:16px;max-width:none}
+@media(min-width:1000px){.jan .vertel ul,.door .vertel ul,.launch .vertel ul{grid-template-columns:1fr 1fr}.jan .vertel,.door .vertel{padding-right:64px}.aanloop .vertel{padding-right:40px}}
 .feb .beeldvak{background:#F2C14E;position:relative}
 .feb .beeldvak img{position:absolute;inset:14px 0 10px;height:calc(100% - 24px);object-fit:contain}
 .launch .beeldvak{background:repeating-conic-gradient(from 4deg at 50% 62%,#83C3B8 0 9deg,#F8E6CF 9deg 18deg)}
@@ -166,7 +172,7 @@ header .knop{min-height:44px;padding:6px 20px;font-size:16px}
 .leeg .vertel{padding-left:30px}
 @media(max-width:860px){
 .stripblad{grid-template-columns:1fr;gap:14px}
-.stripblad li{grid-column:1;--v:0 0,100% 0,100% 100%,0 100%;--v1:0 0,100% 0,100% 100%,0 100%;--v2:0 0,100% 0,100% 100%,0 100%}
+.stripblad>li{grid-column:1;--v:0 0,100% 0,100% 100%,0 100%;--v1:0 0,100% 0,100% 100%,0 100%;--v2:0 0,100% 0,100% 100%,0 100%}
 .beeldvak{height:auto;aspect-ratio:1004/480;clip-path:none}
 .feb .beeldvak,.launch .beeldvak,.leeg .beeldvak{aspect-ratio:1004/640}
 .vertel,.launch .vertel,.leeg .vertel{padding:18px 20px 22px}
